@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contato — Envie sua mensagem</title>
+  <link rel="stylesheet" href="contato.css">
+</head>
+<body>
+    <header>
+        <div class="conatainer-title">
+            <h1 class="title">Navegar é Preciso</h1>
+            <h2 class="subtitle">Aprenda a usar celular, aplicativos e navegar com segurança.</h2>
+            <nav class="menu">
+                <a href="/Index.html">Início</a>
+                <a href="/Tuturiais.html">Tutoriais</a>
+                <a href="/contato.html">Contato</a>
+            </nav>
+
+        </div>
+    </header>
+  <main class="card" role="main">
+    <header>
+      <h1>Fale conosco</h1>
+      <p class="lead">Tem alguma dúvida, sugestão ou pedido? Envie sua mensagem abaixo e responderemos o mais breve possível.</p>
+    </header>
+
+    <form id="contactForm" novalidate>
+      <div class="row">
+        <div class="col">
+          <label for="name">Nome</label>
+          <input id="name" name="name" type="text" placeholder="Seu nome" required aria-required="true" />
+          <div class="help">Informe seu nome completo.</div>
+        </div>
+        <div class="col">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required aria-required="true" />
+          <div class="help">Usaremos este endereço para responder.</div>
+        </div>
+      </div>
+
+      <div>
+        <label for="subject">Assunto</label>
+        <input id="subject" name="subject" type="text" placeholder="Assunto (opcional)" />
+      </div>
+
+      <div>
+        <label for="message">Mensagem</label>
+        <textarea id="message" name="message" placeholder="Escreva sua mensagem aqui..." required aria-required="true"></textarea>
+        <div class="help">Máx. 2000 caracteres.</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Enviar mensagem</button>
+        <button type="button" class="secondary" id="mailtoBtn">Abrir no email</button>
+        <div class="notice" id="notice">Mensagem enviada com sucesso!</div>
+      </div>
+
+      <div class="output" id="output" aria-live="polite"></div>
+    </form>
+
+    
+  </main>
+
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const output = document.getElementById('output');
+      const notice = document.getElementById('notice');
+      const mailtoBtn = document.getElementById('mailtoBtn');
+
+      function validEmail(e){ return /\S+@\S+\.\S+/.test(e); }
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        output.textContent = '';
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const subject = form.subject.value.trim();
+        const message = form.message.value.trim();
+
+        if(!name){ output.textContent = 'Por favor informe seu nome.'; form.name.focus(); return; }
+        if(!email || !validEmail(email)){ output.textContent = 'Por favor informe um email válido.'; form.email.focus(); return; }
+        if(!message){ output.textContent = 'Por favor escreva uma mensagem.'; form.message.focus(); return; }
+        if(message.length>2000){ output.textContent = 'Mensagem muito longa (máx 2000 caracteres).'; form.message.focus(); return; }
+
+        notice.style.display = 'inline-block';
+        output.textContent = 'Enviando...';
+        setTimeout(()=>{
+          notice.textContent = 'Mensagem enviada com sucesso!';
+          output.textContent = `Obrigado, ${name}. Recebemos sua mensagem e entraremos em contato pelo email ${email}.`;
+          form.reset();
+        }, 900);
+      });
+
+      mailtoBtn.addEventListener('click', function(){
+        const name = encodeURIComponent(form.name.value.trim()||'');
+        const email = encodeURIComponent(form.email.value.trim()||'');
+        const subject = encodeURIComponent(form.subject.value.trim()||'Contato via formulário');
+        const message = encodeURIComponent((form.message.value.trim()||'') + '\n\n---\nNome: ' + (form.name.value.trim()||'') + '\nEmail: ' + (form.email.value.trim()||''));
+        const mailto = `mailto:?subject=${subject}&body=${message}`;
+        window.location.href = mailto;
+      });
+
+    })();
+  </script>
+</body>
+</html>

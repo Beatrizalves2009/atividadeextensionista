@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutoriais</title>
+  <link rel="stylesheet" href="tutoriais.css">
+  <script src="tutoriais.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="container-title">
+      <h1 class="title">Navegar é Preciso</h1>
+      <h2 class="subtitle">Aprenda a usar celular, aplicativos e navegar com segurança.</h2>
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="tutoriais.html" class="active">Tutoriais</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="page-title">Lista de Tutoriais</h2>
+    <div class="tutorials-grid">
+      <div class="tutorial-card">
+        <h3>📱 Como usar o WhatsApp</h3>
+        <p>Aprenda a enviar mensagens, fotos, áudios e fazer chamadas.</p>
+        <a href="#" class="open-video" data-video="https://www.youtube.com/embed/dR5PNZhaLzU">Ver tutorial</a>
+      </div>
+
+      <div class="tutorial-card">
+        <h3>▶️ Assistir vídeos no YouTube</h3>
+        <p>Como buscar conteúdos, se inscrever em canais e organizar playlists.</p>
+        <a href="#" class="open-video" data-video="https://www.youtube.com/embed/K_O-pzB3eX8">Ver tutorial</a>
+      </div>
+
+      <div class="tutorial-card">
+        <h3>🚗 Como pedir um Uber</h3>
+        <p>Passo a passo para chamar um carro pelo aplicativo com segurança.</p>
+        <a href="#" class="open-video" data-video="https://www.youtube.com/embed/I7IkSNeHW58">Ver tutorial</a>
+      </div>
+
+      <div class="tutorial-card">
+        <h3>💳 Pagamentos no PIX</h3>
+        <p>Entenda como fazer transferências rápidas pelo celular.</p>
+        <a href="#" class="open-video" data-video="https://www.youtube.com/embed/xQOHrGDzVuU">Ver tutorial</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de vídeo -->
+  <div class="video-overlay" id="videoOverlay">
+    <div class="video-container">
+      <button class="close-btn" id="closeVideo">&times;</button>
+      <iframe id="videoFrame" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</body>
+</html>
